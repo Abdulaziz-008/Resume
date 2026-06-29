@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taxirov Abdulaziz — Frontend Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0f; --bg2: #111118; --bg3: #1a1a26; --border: #2a2a3a;
+      --text: #e8e8f0; --muted: #8888a8; --accent: #6c63ff; --accent2: #ff6584;
+      --accent3: #43e97b; --glow: rgba(108,99,255,0.15); --card: #14141e;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(10,10,15,0.85); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; color: var(--accent); text-decoration: none; }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .lang-switcher { display: flex; gap: 0.4rem; }
+    .lang-btn {
+      background: none; border: 1px solid var(--border); color: var(--muted);
+      padding: 0.25rem 0.6rem; border-radius: 6px; cursor: pointer;
+      font-size: 0.75rem; font-family: 'Inter', sans-serif; font-weight: 600;
+      transition: all 0.2s; letter-spacing: 0.05em;
+    }
+    .lang-btn:hover { border-color: var(--accent); color: var(--text); }
+    .lang-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .hamburger { display: none; background: none; border: none; color: var(--text); font-size: 1.4rem; cursor: pointer; }
+    @media (max-width: 700px) {
+      .nav-links { display: none; position: fixed; inset: 0; background: var(--bg); flex-direction: column; align-items: center; justify-content: center; gap: 2rem; font-size: 1.2rem; z-index: 99; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: block; }
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 6rem 2rem 4rem; max-width: 1100px; margin: 0 auto;
+    }
+    .hero-content { flex: 1; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 100px; padding: 0.35rem 1rem;
+      font-size: 0.8rem; color: var(--accent);
+      font-family: 'JetBrains Mono', monospace; margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-tag::before {
+      content: ''; width: 6px; height: 6px; background: var(--accent3);
+      border-radius: 50%; animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700;
+      line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 0.5rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-role { font-size: clamp(1.1rem, 2.5vw, 1.4rem); color: var(--muted); margin-bottom: 1.5rem; animation: fadeUp 0.6s 0.2s ease both; min-height: 2rem; }
+    .typed-cursor { color: var(--accent); animation: blink 1s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+    .hero-desc { max-width: 540px; color: var(--muted); font-size: 1rem; margin-bottom: 2.5rem; animation: fadeUp 0.6s 0.3s ease both; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.6s 0.4s ease both; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.75rem; border-radius: 10px; font-size: 0.9rem;
+      font-weight: 600; text-decoration: none; transition: all 0.25s; cursor: pointer; border: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 0 30px var(--glow); }
+    .btn-primary:hover { background: #7c75ff; transform: translateY(-2px); box-shadow: 0 0 50px rgba(108,99,255,0.35); }
+    .btn-outline { background: none; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    .hero-visual { flex: 0 0 auto; width: 340px; display: none; }
+    @media (min-width: 900px) { .hero-visual { display: block; } }
+    .hero-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 1.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+      line-height: 1.8; animation: fadeUp 0.6s 0.3s ease both;
+      box-shadow: 0 0 80px rgba(108,99,255,0.08);
+    }
+    .code-line { display: flex; gap: 1rem; }
+    .code-ln { color: var(--border); user-select: none; min-width: 1.5rem; }
+    .kw { color: #c792ea; } .fn { color: #82aaff; } .str { color: #c3e88d; }
+    .cm { color: var(--muted); } .num { color: #f78c6c; }
+
+    /* SECTIONS */
+    section { max-width: 1100px; margin: 0 auto; padding: 5rem 2rem; }
+    .section-label { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .section-title { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+    .divider { width: 60px; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; margin-bottom: 3rem; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+    .avatar {
+      width: 220px; height: 220px; border-radius: 20px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; position: relative;
+    }
+    .avatar::after {
+      content: ''; position: absolute; inset: -2px; border-radius: 22px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      z-index: -1; filter: blur(20px); opacity: 0.4;
+    }
+    .stats-row { display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat-num {
+      font-size: 2rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); }
+
+    /* SKILLS */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+    .skill-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 1.5rem; transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .skill-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0); transition: transform 0.3s;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .skill-card:hover::before { transform: scaleX(1); }
+    .skill-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+    .skill-name { font-weight: 600; margin-bottom: 0.4rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+    .skill-tag {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 6px; padding: 0.15rem 0.5rem;
+      font-size: 0.72rem; color: var(--accent); font-family: 'JetBrains Mono', monospace;
+    }
+    .skill-bar-wrap { background: var(--bg3); border-radius: 100px; height: 4px; overflow: hidden; margin-top: 0.75rem; }
+    .skill-bar { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--accent), var(--accent2)); width: 0; transition: width 1.2s cubic-bezier(0.4,0,0.2,1); }
+    .skill-pct { font-size: 0.75rem; color: var(--muted); margin-top: 0.4rem; text-align: right; }
+
+    /* PROJECTS / EXPERIENCE */
+    .proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.5rem; }
+    .proj-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      overflow: hidden; transition: all 0.3s; display: flex; flex-direction: column;
+    }
+    .proj-card:hover { border-color: var(--accent); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(108,99,255,0.12); }
+    .proj-img {
+      height: 160px; background: linear-gradient(135deg, var(--bg3), var(--bg2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem; border-bottom: 1px solid var(--border); position: relative;
+    }
+    .proj-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(108,99,255,0.1), rgba(255,101,132,0.1)); }
+    .proj-body { padding: 1.4rem; flex: 1; display: flex; flex-direction: column; }
+    .proj-name { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .proj-desc { color: var(--muted); font-size: 0.875rem; flex: 1; margin-bottom: 1rem; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .proj-link { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--accent); text-decoration: none; font-size: 0.82rem; font-weight: 500; transition: color 0.2s; }
+    .proj-link:hover { color: var(--accent2); }
+
+    .tag { background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 0.2rem 0.6rem; font-size: 0.75rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1rem 1.25rem; text-decoration: none; color: var(--text); transition: all 0.25s;
+    }
+    .contact-item:hover { border-color: var(--accent); transform: translateX(6px); }
+    .contact-icon { width: 42px; height: 42px; border-radius: 10px; background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .contact-label { font-size: 0.75rem; color: var(--muted); }
+    .contact-value { font-size: 0.9rem; font-weight: 500; }
+
+    /* FORM */
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-label { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+    .form-input, .form-textarea {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.75rem 1rem; color: var(--text); font-family: 'Inter', sans-serif;
+      font-size: 0.9rem; transition: border-color 0.2s; outline: none;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--accent); }
+    .form-textarea { resize: vertical; min-height: 130px; }
+
+    /* GITHUB PROJECTS */
+    .gh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+    .gh-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 1.4rem; cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden;
+      display: flex; flex-direction: column; gap: 0.5rem; text-decoration: none; color: var(--text);
+    }
+    .gh-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0); transition: transform 0.3s; transform-origin: left;
+    }
+    .gh-card:hover { border-color: var(--accent); transform: translateY(-5px); box-shadow: 0 16px 48px rgba(108,99,255,0.15); }
+    .gh-card:hover::before { transform: scaleX(1); }
+    .gh-card-name { font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem; }
+    .gh-card-desc { font-size: 0.82rem; color: var(--muted); flex: 1; }
+    .gh-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--border); }
+    .gh-lang { display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: var(--muted); }
+    .gh-lang-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .gh-badge { background: var(--accent); color: #fff; font-size: 0.68rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 100px; font-family: 'JetBrains Mono', monospace; }
+    .gh-badge.no-deploy { background: var(--bg3); color: var(--muted); border: 1px solid var(--border); }
+    .gh-links { display: flex; gap: 0.75rem; }
+    .gh-link { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; color: var(--muted); transition: color 0.2s; text-decoration: none; }
+    .gh-link:hover { color: var(--accent); }
+    .gh-skeleton { background: linear-gradient(135deg, var(--card), var(--bg3)); border: 1px solid var(--border); border-radius: 16px; height: 155px; position: relative; overflow: hidden; }
+    .gh-skeleton::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(108,99,255,0.07), transparent); animation: shimmer 1.4s infinite; }
+    @keyframes shimmer { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
+
+    /* LANGS */
+    .lang-badges { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .lang-badge {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1rem 1.5rem; text-align: center; flex: 1; min-width: 120px;
+    }
+    .lang-badge-name { font-weight: 600; margin-bottom: 0.25rem; }
+    .lang-badge-level { font-size: 0.8rem; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--border); padding: 2rem; text-align: center; color: var(--muted); font-size: 0.82rem; }
+    footer span { color: var(--accent); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">&lt;AT /&gt;</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" data-i18n="nav_about">About</a></li>
+    <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
+    <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
+    <li><a href="#github" data-i18n="nav_github">GitHub</a></li>
+    <li><a href="#languages" data-i18n="nav_langs">Languages</a></li>
+    <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:1rem">
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('uz')">UZ</button>
+      <button class="lang-btn" onclick="setLang('ru')">RU</button>
+    </div>
+    <button class="hamburger" onclick="toggleNav()">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-tag" data-i18n="hero_tag">✦ Open to internship & junior roles</div>
+    <h1>Taxirov <span>Abdulaziz</span></h1>
+    <p class="hero-role" id="typedRole"><span class="typed-cursor">|</span></p>
+    <p class="hero-desc" data-i18n="hero_desc">
+      Motivated Frontend Developer passionate about building modern, responsive web applications and contributing to innovative digital solutions — especially in e-government.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span data-i18n="hero_btn1">View Projects</span>
+      </a>
+      <a href="#contact" class="btn btn-outline">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        <span data-i18n="hero_btn2">Contact Me</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="code-line"><span class="code-ln">1</span><span class="cm">// abdulaziz.ts</span></div>
+      <div class="code-line"><span class="code-ln">2</span></div>
+      <div class="code-line"><span class="code-ln">3</span><span><span class="kw">const</span> <span class="fn">dev</span> = {</span></div>
+      <div class="code-line"><span class="code-ln">4</span><span>&nbsp;&nbsp;name: <span class="str">"Taxirov Abdulaziz"</span>,</span></div>
+      <div class="code-line"><span class="code-ln">5</span><span>&nbsp;&nbsp;role: <span class="str">"Frontend Dev"</span>,</span></div>
+      <div class="code-line"><span class="code-ln">6</span><span>&nbsp;&nbsp;location: <span class="str">"Tashkent 🇺🇿"</span>,</span></div>
+      <div class="code-line"><span class="code-ln">7</span><span>&nbsp;&nbsp;stack: [</span></div>
+      <div class="code-line"><span class="code-ln">8</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"React"</span>, <span class="str">"Next.js"</span>,</span></div>
+      <div class="code-line"><span class="code-ln">9</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"JavaScript"</span>,</span></div>
+      <div class="code-line"><span class="code-ln">10</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"Node.js"</span></span></div>
+      <div class="code-line"><span class="code-ln">11</span><span>&nbsp;&nbsp;],</span></div>
+      <div class="code-line"><span class="code-ln">12</span><span>&nbsp;&nbsp;available: <span class="num">true</span></span></div>
+      <div class="code-line"><span class="code-ln">13</span><span>};</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label" data-i18n="about_label">// 01. about</div>
+  <h2 class="section-title" data-i18n="about_title">Who Am I?</h2>
+  <div class="divider"></div>
+  <div class="about-grid reveal">
+    <div>
+      <div class="avatar">👨‍💻</div>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-num">17</div>
+          <div class="stat-label" data-i18n="stat_age">Years Old</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">9+</div>
+          <div class="stat-label" data-i18n="stat_projects">Projects</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3</div>
+          <div class="stat-label" data-i18n="stat_langs">Languages</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p style="color:var(--muted);margin-bottom:1.25rem;font-size:1rem;line-height:1.8" data-i18n="about_p1">
+        Hi! I'm Abdulaziz — a motivated and detail-oriented Frontend Developer seeking an internship or junior position. I'm passionate about clean code, great user experience and modern web technologies.
+      </p>
+      <p style="color:var(--muted);margin-bottom:1.25rem;font-size:1rem;line-height:1.8" data-i18n="about_p2">
+        I'm especially interested in contributing to innovative digital solutions and national IT projects such as e-government systems.
+      </p>
+      <p style="color:var(--muted);margin-bottom:2rem;font-size:1rem;line-height:1.8" data-i18n="about_p3">
+        Strong teamwork and problem-solving skills. Fast learner, always motivated to master new technologies.
+      </p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap">
+        <a href="https://github.com/Abdulaziz-008" target="_blank" class="btn btn-outline" style="font-size:0.85rem;padding:0.6rem 1.2rem">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/></svg>
+          GitHub
+        </a>
+        <a href="https://t.me/WebCoder_08" target="_blank" class="btn btn-outline" style="font-size:0.85rem;padding:0.6rem 1.2rem">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.17 13.994l-2.95-.924c-.64-.203-.654-.64.136-.95l11.527-4.448c.535-.194 1.003.131.679.576z"/></svg>
+          Telegram
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--bg2);max-width:100%;padding:5rem 2rem">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-label" data-i18n="skills_label">// 02. skills</div>
+    <h2 class="section-title" data-i18n="skills_title">Tech Stack</h2>
+    <div class="divider"></div>
+    <div class="skills-grid reveal">
+
+      <div class="skill-card">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name" data-i18n="sk1_name">HTML5 / CSS3</div>
+        <div class="skill-tags">
+          <span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">Responsive</span>
+        </div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="90"></div></div>
+        <div class="skill-pct">90%</div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">JavaScript</div>
+        <div class="skill-tags">
+          <span class="skill-tag">ES6+</span><span class="skill-tag">DOM</span><span class="skill-tag">Async</span>
+        </div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="85"></div></div>
+        <div class="skill-pct">85%</div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">⚛️</div>
+        <div class="skill-name">React.js</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Hooks</span><span class="skill-tag">Components</span><span class="skill-tag">SPA</span>
+        </div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="82"></div></div>
+        <div class="skill-pct">82%</div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">▲</div>
+        <div class="skill-name">Next.js</div>
+        <div class="skill-tags">
+          <span class="skill-tag">SSR</span><span class="skill-tag">SSG</span><span class="skill-tag">Routing</span>
+        </div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="75"></div></div>
+        <div class="skill-pct">75%</div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🟩</div>
+        <div class="skill-name">Node.js</div>
+        <div class="skill-tags">
+          <span class="skill-tag">REST API</span><span class="skill-tag">Telegram Bot</span>
+        </div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="65"></div></div>
+        <div class="skill-pct">65%</div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🛠️</div>
+        <div class="skill-name" data-i18n="sk6_name">Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Git</span><span class="skill-tag">GitHub</span><span class="skill-tag">Figma</span><span class="skill-tag">VS Code</span>
+        </div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="80"></div></div>
+        <div class="skill-pct">80%</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label" data-i18n="proj_label">// 03. projects</div>
+  <h2 class="section-title" data-i18n="proj_title">Projects & Experience</h2>
+  <div class="divider"></div>
+  <div class="proj-grid reveal">
+
+    <div class="proj-card">
+      <div class="proj-img">🌍</div>
+      <div class="proj-body">
+        <div class="proj-name" data-i18n="p1_name">Tourism Platform</div>
+        <div class="proj-desc" data-i18n="p1_desc">Built a full tourism platform from scratch in collaboration with a client. Includes destination listings, booking flows, and a modern responsive UI.</div>
+        <div class="proj-tags">
+          <span class="tag">React.js</span><span class="tag">Next.js</span><span class="tag">REST API</span>
+        </div>
+        <a href="https://github.com/Abdulaziz-008" target="_blank" class="proj-link">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-img">✅</div>
+      <div class="proj-body">
+        <div class="proj-name" data-i18n="p2_name">Form Validation Library</div>
+        <div class="proj-desc" data-i18n="p2_desc">Created a custom, reusable form validation library with flexible rules, real-time feedback, and clean API for use across multiple projects.</div>
+        <div class="proj-tags">
+          <span class="tag">JavaScript</span><span class="tag">Library</span>
+        </div>
+        <a href="https://github.com/Abdulaziz-008" target="_blank" class="proj-link">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-img">🤖</div>
+      <div class="proj-body">
+        <div class="proj-name" data-i18n="p3_name">Telegram Bots (Node.js)</div>
+        <div class="proj-desc" data-i18n="p3_desc">Built multiple Telegram bots using Node.js for automation, notifications, and user interaction. Clean command-based architecture.</div>
+        <div class="proj-tags">
+          <span class="tag">Node.js</span><span class="tag">Telegram API</span>
+        </div>
+        <a href="https://github.com/Abdulaziz-008" target="_blank" class="proj-link">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-img">📱</div>
+      <div class="proj-body">
+        <div class="proj-name" data-i18n="p4_name">Responsive Websites</div>
+        <div class="proj-desc" data-i18n="p4_desc">Built multiple responsive multi-page websites with cross-browser support, clean semantic HTML and modern CSS layouts for various clients.</div>
+        <div class="proj-tags">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+        </div>
+        <a href="https://github.com/Abdulaziz-008" target="_blank" class="proj-link">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-img">🧩</div>
+      <div class="proj-body">
+        <div class="proj-name" data-i18n="p5_name">React Component Library</div>
+        <div class="proj-desc" data-i18n="p5_desc">Developed reusable React.js components following clean code principles — buttons, modals, forms, and layout systems for rapid UI development.</div>
+        <div class="proj-tags">
+          <span class="tag">React.js</span><span class="tag">Clean Code</span>
+        </div>
+        <a href="https://github.com/Abdulaziz-008" target="_blank" class="proj-link">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-img">🏛️</div>
+      <div class="proj-body">
+        <div class="proj-name" data-i18n="p6_name">E-Government Interest</div>
+        <div class="proj-desc" data-i18n="p6_desc">Deeply interested in national IT infrastructure — studying platforms like my.gov.uz and data.gov.uz to understand how to build impactful public-sector web solutions.</div>
+        <div class="proj-tags">
+          <span class="tag">e-Gov</span><span class="tag">Open Data</span><span class="tag">SPA</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GITHUB PROJECTS -->
+<section id="github" style="background:var(--bg2);max-width:100%;padding:5rem 2rem">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-label" data-i18n="gh_label">// 04. github</div>
+    <h2 class="section-title" data-i18n="gh_title">GitHub Projects</h2>
+    <div class="divider"></div>
+    <div class="gh-grid" id="ghGrid">
+      <!-- skeletons -->
+      <div class="gh-skeleton"></div>
+      <div class="gh-skeleton"></div>
+      <div class="gh-skeleton"></div>
+      <div class="gh-skeleton"></div>
+      <div class="gh-skeleton"></div>
+      <div class="gh-skeleton"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section id="languages" style="max-width:100%;padding:5rem 2rem">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-label" data-i18n="lang_label">// 04. languages</div>
+    <h2 class="section-title" data-i18n="lang_title">Languages</h2>
+    <div class="divider"></div>
+    <div class="lang-badges reveal">
+      <div class="lang-badge">
+        <div class="lang-badge-name">🇺🇿 O'zbek</div>
+        <div class="lang-badge-level" data-i18n="lang_uz">Native</div>
+      </div>
+      <div class="lang-badge">
+        <div class="lang-badge-name">🇷🇺 Русский</div>
+        <div class="lang-badge-level" data-i18n="lang_ru">Intermediate</div>
+      </div>
+      <div class="lang-badge">
+        <div class="lang-badge-name">🇬🇧 English</div>
+        <div class="lang-badge-level">B2</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" data-i18n="contact_label">// 05. contact</div>
+  <h2 class="section-title" data-i18n="contact_title">Get In Touch</h2>
+  <div class="divider"></div>
+  <div class="contact-grid reveal">
+    <div class="contact-info">
+      <a href="mailto:tabdulaziz1810@gmail.com" class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">tabdulaziz1810@gmail.com</div>
+        </div>
+      </a>
+      <a href="tel:+998940486208" class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-label" data-i18n="contact_phone">Phone</div>
+          <div class="contact-value">+998 (94) 048-62-08</div>
+        </div>
+      </a>
+      <a href="https://t.me/WebCoder_08" target="_blank" class="contact-item">
+        <div class="contact-icon">✈️</div>
+        <div>
+          <div class="contact-label">Telegram</div>
+          <div class="contact-value">@WebCoder_08</div>
+        </div>
+      </a>
+      <a href="https://github.com/Abdulaziz-008" target="_blank" class="contact-item">
+        <div class="contact-icon">🐙</div>
+        <div>
+          <div class="contact-label">GitHub</div>
+          <div class="contact-value">github.com/Abdulaziz-008</div>
+        </div>
+      </a>
+      <div class="contact-item" style="cursor:default">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label" data-i18n="contact_loc">Location</div>
+          <div class="contact-value">Tashkent, Uzbekistan</div>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="sendMsg(event)">
+      <div class="form-group">
+        <label class="form-label" data-i18n="form_name">Your Name</label>
+        <input class="form-input" type="text" placeholder="John Doe" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="john@example.com" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-i18n="form_msg">Message</label>
+        <textarea class="form-textarea" placeholder="Hello! I'd like to..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="align-self:flex-start">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        <span data-i18n="form_send">Send Message</span>
+      </button>
+      <p id="formMsg" style="color:var(--accent3);font-size:0.85rem;display:none" data-i18n="form_ok">Message sent! I'll get back to you soon.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed &amp; Built by <span>Taxirov Abdulaziz</span> · <span id="year"></span></p>
+  <p style="margin-top:0.4rem;font-size:0.75rem" data-i18n="footer_sub">Open to internship & junior frontend opportunities</p>
+</footer>
+
+<script>
+const i18n = {
+  en: {
+    nav_about:"About", nav_skills:"Skills", nav_projects:"Projects", nav_langs:"Languages", nav_contact:"Contact",
+    hero_tag:"✦ Open to internship & junior roles",
+    hero_desc:"Motivated Frontend Developer passionate about building modern, responsive web applications and contributing to innovative digital solutions — especially in e-government.",
+    hero_btn1:"View Projects", hero_btn2:"Contact Me",
+    about_label:"// 01. about", about_title:"Who Am I?",
+    about_p1:"Hi! I'm Abdulaziz — a motivated and detail-oriented Frontend Developer seeking an internship or junior position. I'm passionate about clean code, great user experience and modern web technologies.",
+    about_p2:"I'm especially interested in contributing to innovative digital solutions and national IT projects such as e-government systems.",
+    about_p3:"Strong teamwork and problem-solving skills. Fast learner, always motivated to master new technologies.",
+    stat_age:"Years Old", stat_projects:"Projects", stat_langs:"Languages",
+    skills_label:"// 02. skills", skills_title:"Tech Stack",
+    sk1_name:"HTML5 / CSS3", sk6_name:"Tools",
+    proj_label:"// 03. projects", proj_title:"Projects & Experience",
+    p1_name:"Tourism Platform", p1_desc:"Built a full tourism platform from scratch in collaboration with a client. Includes destination listings, booking flows, and a modern responsive UI.",
+    p2_name:"Form Validation Library", p2_desc:"Created a custom, reusable form validation library with flexible rules, real-time feedback, and clean API for use across multiple projects.",
+    p3_name:"Telegram Bots (Node.js)", p3_desc:"Built multiple Telegram bots using Node.js for automation, notifications, and user interaction. Clean command-based architecture.",
+    p4_name:"Responsive Websites", p4_desc:"Built multiple responsive multi-page websites with cross-browser support, clean semantic HTML and modern CSS layouts for various clients.",
+    p5_name:"React Component Library", p5_desc:"Developed reusable React.js components following clean code principles — buttons, modals, forms, and layout systems for rapid UI development.",
+    p6_name:"E-Government Interest", p6_desc:"Deeply interested in national IT infrastructure — studying platforms like my.gov.uz and data.gov.uz to understand how to build impactful public-sector web solutions.",
+    lang_label:"// 05. languages", lang_title:"Languages",
+    lang_uz:"Native", lang_ru:"Intermediate",
+    contact_label:"// 06. contact", contact_title:"Get In Touch",
+    contact_phone:"Phone", contact_loc:"Location",
+    form_name:"Your Name", form_msg:"Message", form_send:"Send Message",
+    form_ok:"Message sent! I'll get back to you soon.",
+    nav_github:"GitHub",
+    gh_label:"// 04. github", gh_title:"GitHub Projects",
+    gh_nodesc:"No description provided.",
+    gh_demo:"Live Demo", gh_source:"Source",
+    footer_sub:"Open to internship & junior frontend opportunities"
+  },
+  uz: {
+    nav_about:"Haqimda", nav_skills:"Ko'nikmalar", nav_projects:"Loyihalar", nav_langs:"Tillar", nav_contact:"Aloqa",
+    hero_tag:"✦ Stajirovka va junior lavozimga tayyor",
+    hero_desc:"Zamonaviy, moslashuvchan veb-ilovalar yaratishga ishtiyoqli Frontend Dasturchi — ayniqsa e-davlat tizimlari uchun innovatsion raqamli yechimlarga hissa qo'shishga qiziqaman.",
+    hero_btn1:"Loyihalarni ko'rish", hero_btn2:"Bog'lanish",
+    about_label:"// 01. haqimda", about_title:"Men kimman?",
+    about_p1:"Salom! Men Abdulaziz — stajirovka yoki junior lavozim izlayotgan, tafsilotlarga e'tibor beruvchi Frontend Dasturchiman. Toza kod, ajoyib foydalanuvchi tajribasi va zamonaviy texnologiyalarga ishtiyoqim baland.",
+    about_p2:"Ayniqsa innovatsion raqamli yechimlarga va my.gov.uz, data.gov.uz kabi milliy IT loyihalarga hissa qo'shishga qiziqaman.",
+    about_p3:"Kuchli jamoa ishlash va muammolarni hal qilish ko'nikmalarim bor. Tez o'rganaman va yangi texnologiyalarni o'zlashtirishga doim tayyorman.",
+    stat_age:"Yoshim", stat_projects:"Loyiha", stat_langs:"Til",
+    skills_label:"// 02. ko'nikmalar", skills_title:"Texnologiyalar",
+    sk1_name:"HTML5 / CSS3", sk6_name:"Vositalar",
+    proj_label:"// 03. loyihalar", proj_title:"Loyihalar va Tajriba",
+    p1_name:"Turizm Platformasi", p1_desc:"Mijoz bilan hamkorlikda turizm platformasini noldan yaratdim. Marshrutlar, bron qilish oqimi va zamonaviy moslashuvchan UI bilan.",
+    p2_name:"Forma Validatsiya Kutubxonasi", p2_desc:"Moslashuvchan qoidalar, real vaqt fikr-mulohazasi va bir nechta loyihalarda foydalanish uchun qayta ishlatiladigan forma validatsiya kutubxonasi yaratdim.",
+    p3_name:"Telegram Botlar (Node.js)", p3_desc:"Node.js yordamida avtomatlashtirish, bildirishnomalar va foydalanuvchi muloqoti uchun bir nechta Telegram bot yaratdim.",
+    p4_name:"Moslashuvchan Saytlar", p4_desc:"Turli mijozlar uchun brauzerlararo muvofiqlik, toza semantik HTML va zamonaviy CSS bilan bir nechta ko'p sahifali moslashuvchan saytlar yaratdim.",
+    p5_name:"React Komponent Kutubxonasi", p5_desc:"Toza kod tamoyillari asosida qayta ishlatiladigan React.js komponentlari — tugmalar, modallar, formalar va layout tizimlari ishlab chiqdim.",
+    p6_name:"E-Davlat Qiziqishi", p6_desc:"Milliy IT infratuzilmasiga chuqur qiziqaman — my.gov.uz va data.gov.uz platformalarini o'rganib, davlat sektori uchun samarali veb-yechimlar yaratishni rejalashtiraman.",
+    lang_label:"// 05. tillar", lang_title:"Tillar",
+    lang_uz:"Ona tili", lang_ru:"O'rta daraja",
+    contact_label:"// 05. aloqa", contact_title:"Bog'lanish",
+    contact_phone:"Telefon", contact_loc:"Joylashuv",
+    form_name:"Ismingiz", form_msg:"Xabar", form_send:"Yuborish",
+    form_ok:"Xabar yuborildi! Tez orada javob beraman.",
+    nav_github:"GitHub",
+    gh_label:"// 04. github", gh_title:"GitHub Loyihalar",
+    gh_nodesc:"Tavsif yo'q.",
+    gh_demo:"Demo ko'rish", gh_source:"Kod",
+    footer_sub:"Stajirovka va junior frontend imkoniyatlariga ochiqman"
+  },
+  ru: {
+    nav_about:"Обо мне", nav_skills:"Навыки", nav_projects:"Проекты", nav_langs:"Языки", nav_contact:"Контакт",
+    hero_tag:"✦ Открыт к стажировке и junior позиции",
+    hero_desc:"Мотивированный Frontend-разработчик, увлечённый созданием современных адаптивных веб-приложений и вкладом в инновационные цифровые решения — особенно в сфере электронного правительства.",
+    hero_btn1:"Мои проекты", hero_btn2:"Связаться",
+    about_label:"// 01. обо мне", about_title:"Кто я?",
+    about_p1:"Привет! Я Абдулазиз — внимательный к деталям Frontend-разработчик, ищу стажировку или junior-позицию. Увлечён чистым кодом, отличным пользовательским опытом и современными технологиями.",
+    about_p2:"Особенно заинтересован в участии в инновационных цифровых проектах и национальных IT-платформах, таких как my.gov.uz и data.gov.uz.",
+    about_p3:"Сильные навыки командной работы и решения задач. Быстро обучаюсь, всегда мотивирован осваивать новые технологии.",
+    stat_age:"Лет", stat_projects:"Проектов", stat_langs:"Языка",
+    skills_label:"// 02. навыки", skills_title:"Технологии",
+    sk1_name:"HTML5 / CSS3", sk6_name:"Инструменты",
+    proj_label:"// 03. проекты", proj_title:"Проекты и опыт",
+    p1_name:"Туристическая платформа", p1_desc:"Разработал полноценную туристическую платформу с нуля совместно с клиентом. Включает каталог направлений, процесс бронирования и современный адаптивный UI.",
+    p2_name:"Библиотека валидации форм", p2_desc:"Создал кастомную переиспользуемую библиотеку валидации форм с гибкими правилами, обратной связью в реальном времени и чистым API.",
+    p3_name:"Telegram-боты (Node.js)", p3_desc:"Разработал несколько Telegram-ботов на Node.js для автоматизации, уведомлений и взаимодействия с пользователями.",
+    p4_name:"Адаптивные сайты", p4_desc:"Создал несколько многостраничных адаптивных сайтов с кроссбраузерной поддержкой, чистым семантическим HTML и современными CSS-макетами.",
+    p5_name:"Библиотека React-компонентов", p5_desc:"Разработал переиспользуемые React.js компоненты по принципам чистого кода — кнопки, модалки, формы и системы макетов.",
+    p6_name:"Интерес к электронному правительству", p6_desc:"Глубоко интересуюсь национальной IT-инфраструктурой — изучаю платформы my.gov.uz и data.gov.uz для создания эффективных государственных веб-решений.",
+    lang_label:"// 05. языки", lang_title:"Языки",
+    lang_uz:"Родной", lang_ru:"Средний уровень",
+    contact_label:"// 05. контакт", contact_title:"Связаться",
+    contact_phone:"Телефон", contact_loc:"Местоположение",
+    form_name:"Ваше имя", form_msg:"Сообщение", form_send:"Отправить",
+    form_ok:"Сообщение отправлено! Скоро свяжусь с вами.",
+    nav_github:"GitHub",
+    gh_label:"// 04. github", gh_title:"GitHub Проекты",
+    gh_nodesc:"Описание не указано.",
+    gh_demo:"Демо", gh_source:"Код",
+    footer_sub:"Открыт к стажировке и junior frontend позициям"
+  }
+};
+
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (i18n[lang][key] !== undefined) el.textContent = i18n[lang][key];
+  });
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      e.target.querySelectorAll('.skill-bar').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Typed animation
+const roles = {
+  en: ['Frontend Developer', 'React.js Developer', 'Next.js Developer', 'UI Enthusiast'],
+  uz: ['Frontend Dasturchi', 'React.js Dasturchi', 'Next.js Dasturchi', 'UI Ishqibozi'],
+  ru: ['Frontend-разработчик', 'React.js разработчик', 'Next.js разработчик', 'UI Энтузиаст']
+};
+let roleIdx = 0, charIdx = 0, deleting = false;
+const roleEl = document.getElementById('typedRole');
+function typeRole() {
+  const list = roles[currentLang];
+  const full = list[roleIdx % list.length];
+  if (!deleting) {
+    charIdx++;
+    if (charIdx > full.length) { deleting = true; setTimeout(typeRole, 1800); return; }
+  } else {
+    charIdx--;
+    if (charIdx < 1) { deleting = false; roleIdx++; setTimeout(typeRole, 300); return; }
+  }
+  roleEl.innerHTML = full.slice(0, charIdx) + '<span class="typed-cursor">|</span>';
+  setTimeout(typeRole, deleting ? 45 : 85);
+}
+typeRole();
+
+// ── Language colors ──
+const langColors = {
+  JavaScript:'#f1e05a', TypeScript:'#3178c6', CSS:'#563d7c',
+  HTML:'#e34c26', Python:'#3572A5', Vue:'#41b883', React:'#61dafb',
+  Shell:'#89e051', Svelte:'#ff3e00'
+};
+
+// ── GitHub repos ──
+const GITHUB_USER = 'Abdulaziz-008';
+async function loadGithubRepos() {
+  const grid = document.getElementById('ghGrid');
+  try {
+    const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`);
+    const repos = await res.json();
+    const filtered = repos.filter(r => !r.fork).slice(0, 12);
+    grid.innerHTML = '';
+    filtered.forEach(repo => {
+      const hasDemo = repo.homepage && repo.homepage.trim() !== '';
+      const langColor = langColors[repo.language] || '#8888a8';
+      const card = document.createElement('a');
+      card.className = 'gh-card';
+      card.href = hasDemo ? repo.homepage : repo.html_url;
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
+      card.innerHTML = `
+        <div class="gh-card-name">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:var(--muted)"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+          ${repo.name}
+        </div>
+        <div class="gh-card-desc">${repo.description || i18n[currentLang].gh_nodesc}</div>
+        <div class="gh-links">
+          <a class="gh-link" href="${repo.html_url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+            <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/></svg>
+            ${i18n[currentLang].gh_source}
+          </a>
+          ${hasDemo ? `<a class="gh-link" href="${repo.homepage}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:var(--accent)">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            ${i18n[currentLang].gh_demo}
+          </a>` : ''}
+        </div>
+        <div class="gh-card-footer">
+          <div class="gh-lang">
+            ${repo.language ? `<span class="gh-lang-dot" style="background:${langColor}"></span>${repo.language}` : '<span style="color:var(--border)">—</span>'}
+          </div>
+          <span class="gh-badge ${hasDemo ? '' : 'no-deploy'}">${hasDemo ? '▲ Vercel' : 'GitHub'}</span>
+        </div>`;
+      grid.appendChild(card);
+    });
+  } catch(e) {
+    grid.innerHTML = '<p style="color:var(--muted);font-size:0.9rem">GitHub ma\'lumotlarini yuklashda xatolik. Internet aloqasini tekshiring.</p>';
+  }
+}
+loadGithubRepos();
+
+function sendMsg(e) {
+  e.preventDefault();
+  const msg = document.getElementById('formMsg');
+  msg.style.display = 'block';
+  e.target.reset();
+  setTimeout(() => msg.style.display = 'none', 4000);
+}
+
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
